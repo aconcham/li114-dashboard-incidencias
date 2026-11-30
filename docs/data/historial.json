@@ -596,5 +596,51 @@
     "Cerrada": 764
    }
   }
+ },
+ {
+  "corte": "2026-11-29T20:50",
+  "total": 2530,
+  "Total": {
+   "P": 579,
+   "R": 140,
+   "C": 1811,
+   "total": 2530,
+   "estados": {
+    "Borrador": 8,
+    "Abierta": 556,
+    "Pendiente": 1,
+    "Completada": 132,
+    "No aprobada": 22,
+    "Cerrada": 1811
+   }
+  },
+  "ANIN": {
+   "P": 286,
+   "R": 84,
+   "C": 1004,
+   "total": 1374,
+   "estados": {
+    "Borrador": 4,
+    "Abierta": 285,
+    "Pendiente": 0,
+    "Completada": 80,
+    "No aprobada": 1,
+    "Cerrada": 1004
+   }
+  },
+  "Supervisión": {
+   "P": 293,
+   "R": 56,
+   "C": 805,
+   "total": 1154,
+   "estados": {
+    "Borrador": 4,
+    "Abierta": 271,
+    "Pendiente": 1,
+    "Completada": 52,
+    "No aprobada": 21,
+    "Cerrada": 805
+   }
+  }
  }
 ]
