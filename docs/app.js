@@ -456,6 +456,29 @@ function filasDetalle(rows) {
     // Si se busca un número, el ID exacto va primero; después, por antigüedad.
     .sort((a, b) => (b.n === nq) - (a.n === nq) || (b.edad ?? -1) - (a.edad ?? -1) || b.n - a.n);
 }
+/* Conteo según la búsqueda y los filtros (sin el filtro de Estado, para ver el reparto). Clic = filtrar por ese grupo. */
+function renderConteoDetalle(rows) {
+  const guardado = state.sit; state.sit = "";
+  const base = filasDetalle(rows); state.sit = guardado;
+  const n = (f) => base.filter(f).length;
+  const grupos = [
+    ["", "Total", null, null],
+    ["P", "Abierta · Pendiente · No aprobada", "le toca a Sinohydro", ["Abierta", "Pendiente", "No aprobada"]],
+    ["R", "Completada · Borrador", "le toca al revisor", ["Completada", "Borrador"]],
+    ["C", "Cerrada", null, null],
+  ];
+  const activo = (k) => state.sit === k || (state.sit === "NC" && (k === "P" || k === "R"));
+  llenar("conteoDetalle", grupos.map(([k, lab, quien, est]) => {
+    const v = k ? n((r) => r.sit === k) : base.length;
+    const det = est ? est.map((e) => [e, n((r) => r.estado === e)]).filter(([, x]) => x) : [];
+    return el("button", { type: "button", class: "cuenta", "aria-pressed": String(activo(k)),
+      title: k ? `Mostrar solo: ${lab}` : "Mostrar todas", onclick: () => { state.sit = activo(k) && k ? "" : k; state.page = 0; render(); } },
+      el("span", { class: "lab" }, k === "C" ? key(colEst("Cerrada")) : null, lab),
+      el("span", { class: "val" }, fmt(v)),
+      el("span", { class: "sub" }, k === "" ? (base.length ? pct(n((r) => r.sit === "C") / base.length) + " cerradas" : "–")
+        : [quien, det.length > 1 ? det.map(([e, x]) => `${e} ${fmt(x)}`).join(" · ") : null].filter(Boolean).join(" · ") || " "));
+  }));
+}
 function renderDetalle(rows) {
   $("buscar").value = state.q;
   $("buscar").placeholder = AYUDA_EN[state.en] || "Buscar en " + BUSCAR_EN.find(([k]) => k === state.en)[1].toLowerCase() + "…";
@@ -471,6 +494,7 @@ function renderDetalle(rows) {
   llenar("chipsDetalle", chips.map(([l, v, k]) => el("span", { class: "chip" }, `${l}: ${v}`,
     k === "doc" && docRow ? enlaceAcc(urlDocumento(docRow, false), "abrir en ACC", "Abrir el documento en ACC") : null, el("button", { type: "button", "aria-label": `Quitar filtro ${l}`, onclick: () => { state[k] = ""; state.page = 0; render(); } }, "×"))));
   const fs = filasDetalle(rows);
+  renderConteoDetalle(rows);
   const pags = Math.max(1, Math.ceil(fs.length / POR_PAGINA));
   state.page = Math.min(state.page, pags - 1);
   const vista = fs.slice(state.page * POR_PAGINA, (state.page + 1) * POR_PAGINA);
