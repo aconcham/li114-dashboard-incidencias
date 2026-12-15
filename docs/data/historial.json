@@ -780,5 +780,97 @@
     "Cerrada": 842
    }
   }
+ },
+ {
+  "corte": "2026-12-13T20:59",
+  "total": 2870,
+  "Total": {
+   "P": 617,
+   "R": 263,
+   "C": 1990,
+   "total": 2870,
+   "estados": {
+    "Borrador": 7,
+    "Abierta": 595,
+    "Pendiente": 1,
+    "Completada": 256,
+    "No aprobada": 21,
+    "Cerrada": 1990
+   }
+  },
+  "ANIN": {
+   "P": 253,
+   "R": 165,
+   "C": 1040,
+   "total": 1458,
+   "estados": {
+    "Borrador": 5,
+    "Abierta": 252,
+    "Pendiente": 0,
+    "Completada": 160,
+    "No aprobada": 1,
+    "Cerrada": 1040
+   }
+  },
+  "Supervisión": {
+   "P": 364,
+   "R": 97,
+   "C": 948,
+   "total": 1409,
+   "estados": {
+    "Borrador": 1,
+    "Abierta": 343,
+    "Pendiente": 1,
+    "Completada": 96,
+    "No aprobada": 20,
+    "Cerrada": 948
+   }
+  }
+ },
+ {
+  "corte": "2026-12-14T20:40",
+  "total": 2905,
+  "Total": {
+   "P": 649,
+   "R": 198,
+   "C": 2058,
+   "total": 2905,
+   "estados": {
+    "Borrador": 7,
+    "Abierta": 627,
+    "Pendiente": 1,
+    "Completada": 191,
+    "No aprobada": 21,
+    "Cerrada": 2058
+   }
+  },
+  "ANIN": {
+   "P": 268,
+   "R": 123,
+   "C": 1082,
+   "total": 1473,
+   "estados": {
+    "Borrador": 5,
+    "Abierta": 267,
+    "Pendiente": 0,
+    "Completada": 118,
+    "No aprobada": 1,
+    "Cerrada": 1082
+   }
+  },
+  "Supervisión": {
+   "P": 381,
+   "R": 74,
+   "C": 974,
+   "total": 1429,
+   "estados": {
+    "Borrador": 1,
+    "Abierta": 360,
+    "Pendiente": 1,
+    "Completada": 73,
+    "No aprobada": 20,
+    "Cerrada": 974
+   }
+  }
  }
 ]
