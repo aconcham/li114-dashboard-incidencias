@@ -34,6 +34,12 @@ GitHub Pages publica el cambio en uno o dos minutos. `build_data.py` toma siempr
 
 Opciones: `python build_data.py --archivo ruta.xlsx` usa un archivo concreto; `--carpeta ruta` usa otra carpeta.
 
+### Atajo para otra persona: `actualizar\ACTUALIZAR_DASHBOARD.bat`
+
+Un solo doble clic, sin preguntas: toma el `Resumen de incidencias-*.xlsx` más reciente de Descargas (o el que se arrastre encima; si no hay, abre un selector). La primera vez instala Git, Python 3.12, `pandas` y `openpyxl` con `winget`, y clona el repo en `%USERPROFILE%\source\repos\`. Después corre `build_data.py`, hace commit y push, y abre la web. No publica si el Excel fue renombrado, si ese corte ya está publicado o si es más antiguo que el publicado.
+
+Quien lo corre necesita una cuenta de GitHub con permiso de escritura en el repositorio: la primera vez que publica, Git abre el navegador para iniciar sesión. Los dos archivos de `actualizar\` funcionan sueltos, fuera del repo; dentro del repo no descartan cambios locales.
+
 ## Ver en local
 
 ```bash
